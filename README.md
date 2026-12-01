@@ -9,9 +9,10 @@ We compared full fine-tuning, LoRA, and QLoRA on Mistral-7B using WildGuardMix. 
 
 ## Results
 
-- **Safety classification:** All three methods achieved 0.86–0.87 overall macro-F1 on WildGuardMix. We also evaluated performance on adversarial examples and transfer to HarmBench.
+- **Safety classification:** All three methods achieved 0.86–0.87 overall macro-F1 on WildGuardMix. We also evaluated performance on adversarial examples and harmful-prompt detection on HarmBench.
 - **Compute costs:** Averaged across adapter ranks 8, 16, and 32, QLoRA reduced peak training memory by 46%, peak inference memory by 68%, and training time by 74% relative to full fine-tuning.
 - **Capability retention:** Despite the similar safety-classification scores, full fine-tuning reduced MMLU accuracy from 60% to 27% and brought GSM8K accuracy down to 1.5%. LoRA and QLoRA better preserved performance on both benchmarks.
+- **Checkpoint selection:** We used loss on the WildGuardMix test split to select the LoRA and QLoRA checkpoints, then reported macro-F1 on that same split.
 
 ## Code
 
